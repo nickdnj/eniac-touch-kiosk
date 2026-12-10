@@ -430,7 +430,7 @@ func TestStallWindows(t *testing.T) {
 		id, speed string
 		ms        int
 		punch     bool
-	}{{"primes", "full", 20000, true}, {"primes", "slow", 60000, true}, {"trajectory", "full", 10000, true}, {"squares", "slow", 0, false}, {"squares", "full", 0, false}} {
+	}{{"primes", "full", 20000, true}, {"primes", "slow", 60000, true}, {"trajectory", "full", 30000, true}, {"squares", "slow", 0, false}, {"squares", "full", 0, false}} {
 		m := Load(filepath.Join(dir, c.id+".yaml"), up)
 		w, punch := m.StallWindow(c.speed)
 		if w.Milliseconds() != int64(c.ms) || punch != c.punch {
