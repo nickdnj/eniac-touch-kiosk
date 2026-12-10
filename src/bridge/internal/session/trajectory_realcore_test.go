@@ -8,7 +8,7 @@ import (
 	"time"
 )
 
-// A whole Trajectory flight on the real core (test-realcore, about 1 min):
+// A whole Trajectory flight on the real core (test-realcore, about 1.5 min):
 // 34 cards, the landing card has "up" below zero, the bridge sends
 // s cy.op 1a once on it (run.freezeAt), the session moves to result, and
 // nothing more is punched afterwards (spike S2). No fault from the
@@ -27,7 +27,7 @@ func TestTrajectoryLandsAndFreezes(t *testing.T) {
 	cl.send(`{"t":"button","b":"init"}`)
 	cl.seen(120*time.Second, "landed", is("checkpoint", "id", "landed"))
 	cl.seen(5*time.Second, "result", is("session", "state", "result"))
-	time.Sleep(12 * time.Second) // longer than the 10 s stall window: frozen on purpose is not a stall
+	time.Sleep(32 * time.Second) // longer than the 30 s stall window: frozen on purpose is not a stall
 	var cards []map[string]any
 	cl.mu.Lock()
 	for _, m := range cl.history {

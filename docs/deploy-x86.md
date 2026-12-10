@@ -12,6 +12,11 @@ the snap), and the BIOS set to power on after AC loss.
 
 Do it on a desk with a keyboard first, not in the gallery.
 
+> **December 2026:** the museum's OptiPlex died. Its replacement is a Lenovo
+> mini PC. For the Lenovo's BIOS keys and settings and the bench and museum
+> checklists, see [deploy-lenovo.md](deploy-lenovo.md). Its install uses the
+> same one-stick installer as below.
+
 ## What you end up with
 
 ```
