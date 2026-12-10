@@ -158,6 +158,7 @@ The Lenovo's power brick is round-tip, 20 V. Bring that one, not the Dell's.
 | Symptom | Do |
 |---|---|
 | F12 menu doesn't list the stick | BIOS → Startup: enable USB boot. With CSM disabled, a legacy-only stick won't show; this stick is UEFI-bootable, so try the other USB port, or re-flash it. |
+| Installer stops at a `root@ubuntu-server:/var/snap/subiquity/…#` shell (repeated `subiquity/Network/_send_update` lines above it); stick stays busy, never reboots | The installer crashed scanning the disk: `/var/log/installer/subiquity-traceback.txt` says `block probing crashed with TimeoutError`, then `Invalid dep_id (lvm-partition-…)`. Old Ubuntu LVM on a slow disk. Happened on Doug's Lenovo (HGST 500 GB, Ubuntu 18.04 LVM), 2026-12-10. Nothing has been written yet. Fix, at that shell, only once you are sure it is the right box (the guard's `WILL ERASE` line in `journalctl -t subiquity_echo.*` names the disk): `vgchange -an <vg>; wipefs -a /dev/sdX3 /dev/sdX2 /dev/sdX1; wipefs -a /dev/sdX; reboot`. The empty disk can't boot, so the box boots the stick on its own and the install goes through. |
 | Black screen after the install, box pingable | Video on the other port; or `ssh ... eniac-touch-kiosk logs` |
 | Login prompt instead of the exhibit | The first-boot kiosk install failed: `ssh ... sudo cat /var/log/eniac-kiosk-firstboot.log`. It retries every boot. |
 | Doesn't power on after a power cut | BIOS → Power → After Power Loss → Power On (and ErP off) |
