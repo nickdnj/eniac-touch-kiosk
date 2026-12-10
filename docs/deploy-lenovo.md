@@ -18,6 +18,37 @@ for: the BIOS settings, picking the stick at F12, reading the guard banner,
 and typing `yes`. Any TV with HDMI and any USB keyboard will do. After that
 the box needs neither, and everything else runs over SSH.
 
+### Keyboard only, no monitor (blind F12)
+
+On Doug's Lenovo, a power-on with the stick plugged in still boots the old
+disk (tested 2026-12-10: the SSH banner stayed OpenSSH 7.6). So the stick
+must be picked at F12. Without a monitor, that can be done blind, with the
+Mac watching the network:
+
+1. Build an **unattended** stick, which never asks a question:
+   `scripts/make-install-stick.sh --unattended-wipe --reuse-offline --release dist/<tarball>`.
+   You type `ERASE-ON-BOOT` to confirm. Write it with `--image ... --write-to diskN`.
+2. On the Mac, watch the box by MAC address and SSH banner: ping-sweep the
+   LAN, then `arp -an` for its MAC, then `nc <ip> 22`. The live installer may
+   get a different DHCP address from the old OS.
+3. At the box: plug in the keyboard and the stick, power on, and tap **F12**
+   about twice a second for 10 s. The boot menu opens with the top entry
+   highlighted. Press **↓ N times, then Enter**. Start with N = 1.
+4. If the old OS comes back within about 2 minutes (banner `OpenSSH_7.6`),
+   that entry was the old disk. Pull the power and repeat with N + 1. If it
+   doesn't come back, the stick booted: grub starts the ENIAC entry after
+   30 s and the install runs by itself. It's done when
+   `ssh -i ~/.ssh/kiosk_3280 vcfed@<ip>` logs in to the new system.
+5. The guard still runs. If it refuses (two internal disks, or a kiosk
+   already on the disk), nothing is written, and the new system never
+   appears. Overriding that needs a monitor.
+6. Afterwards, re-flash the stick in confirm mode, or erase it. **An
+   unattended stick erases any PC that boots it.**
+
+"After Power Loss → Power On" can't be set blind. Set it later in F1 with a
+monitor, or over SSH if the model has Lenovo's WMI BIOS interface
+(`/sys/class/firmware-attributes/thinklmi/`, kernel `think-lmi`).
+
 ## Lenovo keys (ThinkCentre Tiny / M-series)
 
 | Key, tapped at the red **Lenovo** logo | What |
