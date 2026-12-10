@@ -342,7 +342,7 @@ fi
 dev="${WRITE_TO#/dev/}"; dev="${dev#r}"
 [[ "$dev" =~ ^disk[0-9]+$ ]] || die "--write-to wants a whole disk like disk4, not '$WRITE_TO'"
 info="$(diskutil info "$dev" 2>/dev/null)" || die "no such disk: $dev"
-field() { sed -n "s/^ *$1: *//p" <<<"$info" | head -n 1; }
+field() { sed -n "s|^ *$1: *||p" <<<"$info" | head -n 1; }   # | delimiter: field names contain "/"
 loc="$(field 'Device Location')"; proto="$(field 'Protocol')"
 [ "$loc" != Internal ] || die "$dev is an internal disk; refusing"
 [ "$loc" = External ] || [ "$proto" = USB ] || die "$dev is not an external USB disk (location '$loc', protocol '$proto'); refusing"
